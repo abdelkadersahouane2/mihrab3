@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>محراب - رمضان</title>
+    
+    <!-- ربط ملف CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- خط عربي جميل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- لون شريط الحالة في الهاتف -->
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <span class="header-icon-right">☪️</span>
+            <h1>🕌 محراب</h1>
+            <span class="header-icon-left">☪️</span>
+        </div>
+    </header>
+
+    <!-- صفحة ختم القرآن -->
+    <div class="page active" id="pageKhatma">
+        <div class="card">
+            <h2 class="section-title">
+                <span class="title-icon">📖</span>
+                ختم القرآن
+            </h2>
+            
+            <div class="input-group">
+                <label class="input-label">
+                    <span class="label-icon">🔢</span>
+                    <span>عدد الختمات:</span>
+                    <input type="number" id="numKhatmat" min="1" max="30" value="1" class="number-input">
+                </label>
+                
+                <label class="input-label">
+                    <span class="label-icon">📅</span>
+                    <span>آخر يوم:</span>
+                    <input type="number" id="lastDay" min="1" max="30" value="30" class="number-input">
+                </label>
+            </div>
+            
+            <button onclick="QuranApp.setupKhatma()" class="btn-success">
+                <span>✨ حساب الخطة</span>
+            </button>
+
+            <div id="dailyPlanContainer" style="display: none;">
+                <div style="background: rgba(16,185,129,0.1); border-radius: 18px; padding: 20px; margin: 20px 0;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                        <span style="font-size: 24px;">📋</span>
+                        <span style="color: var(--primary); font-size: 18px; font-weight: bold;">خطة اليوم</span>
+                    </div>
+                    <div id="dailyPlan" style="font-size: 15px; line-height: 2;"></div>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <span class="progress-label">📊 تقدم الختمة</span>
+                    <span class="progress-percentage" id="progressPercentage">0%</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div class="progress-stats">
+                    <span class="stat-number" id="completedDays">0</span>
+                    <span>/</span>
+                    <span class="stat-number" id="totalDays">30</span>
+                    <span>يوم</span>
+                    <span class="remaining-days" id="remainingDays">30 يوم</span>
+                </div>
+                
+                <div style="display: flex; gap: 12px; margin-top: 20px;">
+                    <button onclick="QuranApp.increaseDay()" style="flex: 2;" class="btn-success">
+                        ✅ إنجاز اليوم
+                    </button>
+                    <button onclick="QuranApp.resetProgress()" style="flex: 1;" class="btn-outline">
+                        ↻ تصفير
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="statsContainer">
+                <div class="stat-card">
+                    <div class="stat-value" id="pagesReadToday">0</div>
+                    <div class="stat-label">صفحة اليوم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalPagesRead">0</div>
+                    <div class="stat-label">إجمالي الصفحات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="pagesPerDay">20</div>
+                    <div class="stat-label">صفحة/يوم</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة الأدعية -->
+    <div class="page" id="pageDua">
+        <div class="dua-card">
+            <div style="font-size: 48px; margin-bottom: 10px;">🤲</div>
+            <h2 style="color: var(--secondary); margin-bottom: 15px; font-size: 22px;">دعاء اليوم</h2>
+            <div class="dua-text" id="duaText"></div>
+            <div class="dua-time" id="duaTime"></div>
+            <button onclick="DuaApp.refreshDua()" style="background: var(--secondary); color: var(--darker);">
+                🔄 دعاء جديد
+            </button>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">
+                <span class="title-icon">⏰</span>
+                أوقات الدعاء
+            </h2>
+            <div id="prayerTimesContainer" class="prayer-grid"></div>
+        </div>
+        <!-- أضف هذا السطر لعرض موقع المستخدم -->
+        <div id="userLocation" style="background: rgba(16,185,129,0.1); padding: 12px; border-radius: 16px; margin-bottom: 16px; text-align: center; color: var(--primary); font-weight: bold;">
+            📍 جاري تحديد موقعك...
+        </div>
+        <div class="tasbih-container">
+            <h3 style="color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span style="font-size: 28px;">📿</span>
+                <span style="font-size: 20px;">المسبحة</span>
+            </h3>
+            <div style="font-size: 18px; color: var(--gray);">سبحان الله</div>
+            <div class="tasbih-counter" id="tasbihCount">0</div>
+            <div style="display: flex; gap: 15px; justify-content: center; align-items: center;">
+                <button class="tasbih-btn" onclick="TasbihApp.increment()">+1</button>
+                <button onclick="TasbihApp.reset()" style="background: var(--danger); padding: 12px 24px; width: auto;">
+                    تصفير
+                </button>
+            </div>
+            <div style="margin-top: 16px; color: var(--gray); font-size: 14px;" id="tasbihGoal">
+                🎯 33 تسبيحة
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة النوافل -->
+    <div class="page" id="pageNawafil">
+        <div class="card">
+            <h2 class="section-title">
+                <span class="title-icon">🕌</span>
+                النوافل اليومية
+            </h2>
+            
+            <div id="nawafilTimesContainer"></div>
+            
+            <div style="margin-top: 24px;">
+                <h3 style="color: var(--secondary); margin-bottom: 16px; font-size: 18px;">
+                    ✅ سجل الأداء
+                </h3>
+                <div id="nawafilCheckboxes"></div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                <button onclick="NawafilApp.saveAll()" style="flex: 2;" class="btn-success">
+                    💾 حفظ
+                </button>
+                <button onclick="NawafilApp.resetDaily()" style="flex: 1;" class="btn-danger">
+                    ↻ جديد
+                </button>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 16px; background: rgba(255,255,255,0.05); border-radius: 16px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="color: var(--gray);">📊 الإنجاز:</span>
+                    <span style="color: var(--primary); font-weight: bold;" id="nawafilProgress">0/9</span>
+                </div>
+                <div style="background: var(--darker); height: 8px; border-radius: 10px;">
+                    <div id="nawafilProgressBar" style="background: var(--primary); height: 100%; border-radius: 10px; width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة القصص -->
+    <div class="page" id="pageStories">
+        <div class="card">
+            <h2 class="section-title">
+                <span class="title-icon">📚</span>
+                قصص الأنبياء
+            </h2>
+            
+            <div class="story-container">
+                <div id="storyText" class="story-text"></div>
+                
+                <div class="story-navigation">
+                    <button onclick="StoriesApp.previous()" class="btn-outline" style="padding: 10px 16px;">
+                        ⬅️
+                    </button>
+                    <span class="story-progress" id="storyProgress">1/5</span>
+                    <button onclick="StoriesApp.next()" class="btn-outline" style="padding: 10px 16px;">
+                        ➡️
+                    </button>
+                </div>
+            </div>
+            
+            <button onclick="StoriesApp.random()" style="background: var(--secondary); color: var(--darker);">
+                🎲 قصة عشوائية
+            </button>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+<div class="navbar">
+    <button class="nav-btn" data-page="pageKhatma">
+        <span class="nav-icon">📖</span>
+        <span class="nav-text">الختمة</span>
+    </button>
+    <button class="nav-btn" data-page="pageDua">
+        <span class="nav-icon">🤲</span>
+        <span class="nav-text">الدعاء</span>
+    </button>
+    <button class="nav-btn" data-page="pageNawafil">
+        <span class="nav-icon">🕌</span>
+        <span class="nav-text">النوافل</span>
+    </button>
+    <button class="nav-btn" data-page="pageStories">
+        <span class="nav-icon">📚</span>
+        <span class="nav-text">القصص</span>
+    </button>
+</div>
+
+    <!-- الإشعارات -->
+    <div id="notification" class="notification"></div>
+
+    <!-- ربط ملف JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

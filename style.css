@@ -1,0 +1,878 @@
+/* ========================================
+   محراب رمضان - تصميم متجاوب رائع للهواتف
+   ======================================== */
+
+/* === المتغيرات والتنسيقات الأساسية === */
+:root {
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --primary-light: #34d399;
+    --secondary: #fbbf24;
+    --secondary-dark: #f59e0b;
+    --dark: #0f172a;
+    --darker: #0b1120;
+    --light-dark: #1e293b;
+    --gray: #94a3b8;
+    --light-gray: #cbd5e1;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --white: #ffffff;
+    --black: #000000;
+    
+    /* أبعاد متجاوبة */
+    --border-radius-sm: 12px;
+    --border-radius-md: 18px;
+    --border-radius-lg: 24px;
+    --border-radius-xl: 30px;
+    --border-radius-full: 50%;
+    
+    /* ظلال ناعمة */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-primary: 0 4px 16px rgba(16, 185, 129, 0.3);
+}
+
+/* === إعادة تعيين وتنسيق أساسي === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Cairo', 'Segoe UI', 'Tahoma', sans-serif;
+    background: linear-gradient(145deg, var(--darker), var(--dark));
+    color: var(--white);
+    min-height: 100vh;
+    padding-bottom: 85px;
+    position: relative;
+    line-height: 1.5;
+    direction: rtl;
+    font-size: 16px;
+}
+
+/* === الهيدر === */
+header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    padding: 16px 20px;
+    box-shadow: var(--shadow-lg);
+    border-bottom-left-radius: var(--border-radius-lg);
+    border-bottom-right-radius: var(--border-radius-lg);
+    margin-bottom: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+}
+
+header h1 {
+    font-size: clamp(20px, 6vw, 28px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+}
+
+.header-icon-right,
+.header-icon-left {
+    font-size: clamp(28px, 8vw, 40px);
+    opacity: 0.2;
+}
+
+/* === الصفحات === */
+.page {
+    display: none;
+    padding: 16px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.page.active {
+    display: block;
+}
+
+/* === البطاقات === */
+.card {
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    margin: 16px 0;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    box-shadow: var(--shadow-md);
+}
+
+/* === العناوين === */
+.section-title {
+    color: var(--primary);
+    font-size: clamp(20px, 5vw, 24px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-right: 4px solid var(--primary);
+    padding-right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.title-icon {
+    font-size: clamp(24px, 6vw, 28px);
+}
+
+/* === الأزرار === */
+button {
+    padding: 14px 20px;
+    border-radius: var(--border-radius-xl);
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    box-shadow: var(--shadow-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Cairo', sans-serif;
+    width: 100%;
+    margin: 8px 0;
+    -webkit-appearance: none;
+}
+
+button:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.btn-success { background: linear-gradient(135deg, var(--success), #15803d); }
+.btn-warning { background: linear-gradient(135deg, var(--secondary), var(--secondary-dark)); color: var(--darker); }
+.btn-danger { background: linear-gradient(135deg, var(--danger), #b91c1c); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); box-shadow: none; }
+
+/* === حقول الإدخال === */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.input-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: var(--light-gray);
+    flex-wrap: wrap;
+}
+
+.label-icon {
+    font-size: 22px;
+}
+
+.number-input {
+    padding: 12px 16px;
+    border-radius: var(--border-radius-md);
+    border: 2px solid var(--primary);
+    font-size: 16px;
+    background: var(--light-dark);
+    color: var(--white);
+    width: 100%;
+    max-width: 120px;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* === شريط التقدم === */
+.progress-wrapper {
+    background: var(--light-dark);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    margin: 20px 0;
+    border: 2px solid var(--primary);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-label {
+    font-size: 18px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.progress-percentage {
+    background: var(--primary);
+    padding: 6px 16px;
+    border-radius: var(--border-radius-xl);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.progress-container {
+    background: var(--darker);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    height: 24px;
+    margin: 12px 0;
+    border: 2px solid var(--primary);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: var(--border-radius-xl);
+}
+
+.progress-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: var(--gray);
+    font-size: 15px;
+    flex-wrap: wrap;
+}
+
+.stat-number {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.remaining-days {
+    background: rgba(16, 185, 129, 0.2);
+    padding: 4px 12px;
+    border-radius: var(--border-radius-xl);
+    margin-right: auto;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+/* === الإحصائيات === */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: var(--border-radius-md);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: clamp(24px, 6vw, 28px);
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* === بطاقات الدعاء === */
+.dua-card {
+    background: linear-gradient(145deg, #2d3a4e, #1e293b);
+    border-radius: var(--border-radius-lg);
+    padding: 24px;
+    margin: 16px 0;
+    border: 3px solid var(--secondary);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.dua-text {
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.6;
+    color: #fef9c3;
+    margin: 20px 0;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dua-time {
+    color: var(--secondary);
+    font-size: 16px;
+    margin: 16px 0;
+    padding: 12px;
+    background: rgba(251, 191, 36, 0.1);
+    border-radius: var(--border-radius-xl);
+}
+
+/* === أوقات الصلاة === */
+.prayer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.prayer-card {
+    background: linear-gradient(145deg, var(--light-dark), var(--darker));
+    border-radius: var(--border-radius-md);
+    padding: 16px;
+    border-right: 6px solid var(--primary);
+    transition: all 0.2s ease;
+}
+
+.prayer-card.active-prayer {
+    border-right-color: var(--secondary);
+    background: linear-gradient(145deg, #2d3a4e, #1a2635);
+}
+
+.prayer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.prayer-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.prayer-time {
+    background: var(--primary);
+    padding: 4px 12px;
+    border-radius: var(--border-radius-xl);
+    font-size: 14px;
+}
+
+/* === المسبحة === */
+.tasbih-container {
+    background: linear-gradient(145deg, var(--light-dark), var(--darker));
+    border-radius: var(--border-radius-lg);
+    padding: 24px;
+    text-align: center;
+    margin: 16px 0;
+}
+
+.tasbih-counter {
+    font-size: clamp(48px, 15vw, 72px);
+    color: var(--primary);
+    font-weight: 900;
+    text-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    margin: 16px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.tasbih-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--border-radius-full);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    font-size: 32px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+}
+
+.tasbih-btn:active {
+    transform: scale(0.9);
+}
+
+/* === النوافل === */
+.nawafil-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 16px;
+    border-radius: var(--border-radius-md);
+    margin-bottom: 12px;
+    border-right: 4px solid var(--primary);
+}
+
+.nawafil-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-md);
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.nawafil-checkbox-label.checked {
+    border: 2px solid var(--primary);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.nawafil-checkbox {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--primary);
+    margin-top: 2px;
+}
+
+.nawafil-name {
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.nawafil-status {
+    padding: 3px 10px;
+    border-radius: var(--border-radius-xl);
+    font-size: 12px;
+    background: var(--gray);
+}
+
+.nawafil-status.completed {
+    background: var(--primary);
+}
+
+.nawafil-details {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* === شريط التنقل السفلي === */
+.navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(15px);
+    padding: 10px 4px;
+    border-top: 2px solid var(--primary);
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    z-index: 1000;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 4px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    max-width: 90px;
+    margin: 0 2px;
+}
+
+.nav-icon {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.nav-text {
+    font-size: 11px;
+}
+
+.nav-btn.active-nav {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+/* === الإشعارات === */
+.notification {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    left: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    padding: 16px 20px;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+    border-right: 6px solid var(--secondary);
+    font-size: 15px;
+    font-weight: 600;
+    display: none;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+}
+
+/* === القصص === */
+.story-container {
+    background: linear-gradient(145deg, var(--light-dark), var(--darker));
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    margin: 16px 0;
+    border: 1px solid var(--primary);
+}
+
+.story-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--light-gray);
+}
+
+.story-text h3 {
+    color: var(--secondary);
+    margin-bottom: 16px;
+    font-size: 20px;
+}
+
+.story-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+}
+
+.story-navigation button {
+    width: auto;
+    padding: 12px 16px;
+    font-size: 14px;
+    margin: 0;
+}
+
+.story-progress {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* === رسالة الاحتفال === */
+.celebration-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 30px 20px;
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+    font-size: clamp(20px, 6vw, 24px);
+    font-weight: 700;
+    z-index: 10000;
+    animation: popIn 0.3s ease;
+    box-shadow: var(--shadow-lg);
+    border: 4px solid var(--white);
+    color: var(--white);
+    width: 90%;
+    max-width: 350px;
+}
+
+/* === تأثيرات الحركة === */
+@keyframes slideIn {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popIn {
+    from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* === تحسينات للهواتف الصغيرة === */
+@media (max-width: 380px) {
+    body { font-size: 14px; }
+    .card { padding: 16px; }
+    .nav-icon { font-size: 22px; }
+    .nav-text { font-size: 10px; }
+    .tasbih-btn { width: 70px; height: 70px; font-size: 28px; }
+    .stat-value { font-size: 22px; }
+}
+
+/* === تحسينات للهواتف المتوسطة === */
+@media (min-width: 381px) and (max-width: 480px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .navbar { padding: 12px 6px; }
+}
+
+/* === تحسينات للأجهزة اللوحية === */
+@media (min-width: 768px) {
+    body { padding-bottom: 100px; }
+    .page { max-width: 700px; margin: 0 auto; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .prayer-grid { grid-template-columns: repeat(2, 1fr); }
+    .notification { max-width: 400px; left: auto; }
+}
+
+/* === تحسينات إضافية === */
+.hidden { display: none; }
+.text-center { text-align: center; }
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }
+.gap-4 { gap: 16px; }
+
+/* === شاشة التحميل === */
+#loadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(145deg, #0b1120, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    flex-direction: column;
+}
+
+.loader-content {
+    text-align: center;
+    width: 80%;
+    max-width: 300px;
+}
+
+.loader-icon {
+    font-size: 70px;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+.loader-title {
+    font-size: 28px;
+    color: var(--primary);
+    font-weight: 900;
+    margin-bottom: 30px;
+}
+
+.loader-bar {
+    width: 100%;
+    height: 6px;
+    background: var(--light-dark);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loader-progress {
+    width: 60%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 10px;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { width: 0%; }
+    50% { width: 100%; }
+    100% { width: 0%; }
+}
+
+/* === إصلاحات للتنقل السريع === */
+.page {
+    transition: none !important;
+    animation: none !important;
+}
+
+button {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* === تحسين التمرير === */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+/* === دعم الشاشات الكبيرة === */
+@media (min-width: 1024px) {
+    .page { max-width: 900px; }
+    .card { padding: 30px; }
+    .navbar { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: 30px 30px 0 0; }
+}
+/* === شاشة التحميل - تختفي فوراً === */
+#loadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(145deg, #0b1120, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    flex-direction: column;
+    transition: opacity 0.2s ease;
+}
+
+#loadingScreen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* يمكنك إزالة أو إبقاء هذه التنسيقات */
+/* ========================================
+   أنماط الصور والأيقونات المخصصة
+   ======================================== */
+
+/* فئة عامة للصور */
+.custom-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-block;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+}
+
+/* أحجام مختلفة للصور */
+.icon-small {
+    width: 24px;
+    height: 24px;
+}
+
+.icon-medium {
+    width: 32px;
+    height: 32px;
+}
+
+.icon-large {
+    width: 48px;
+    height: 48px;
+}
+
+.icon-xlarge {
+    width: 64px;
+    height: 64px;
+}
+
+/* صور شريط التنقل */
+.nav-icon-img {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+    object-fit: contain;
+}
+
+/* صور أوقات الصلاة */
+.prayer-icon-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* صور البطاقات */
+.card-icon-img {
+    width: 40px;
+    height: 40px;
+    margin-left: 10px;
+    object-fit: contain;
+}
+
+/* صورة شاشة التحميل */
+.loader-icon-img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+/* صورة الاحتفال */
+.celebration-icon-img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+/* صورة الإشعارات */
+.notification-icon-img {
+    width: 24px;
+    height: 24px;
+    margin-left: 8px;
+}
+
+/* صورة المسبحة */
+.tasbih-icon-img {
+    width: 36px;
+    height: 36px;
+}
+
+/* صورة القصص */
+.story-icon-img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+/* تأثيرات hover للصور */
+.nav-icon-img:hover,
+.card-icon-img:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 480px) {
+    .custom-icon {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .nav-icon-img {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .prayer-icon-img {
+        width: 28px;
+        height: 28px;
+    }
+}
